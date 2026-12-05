@@ -1,22 +1,28 @@
-"""Fetch the remaining country-risk indicators from World Bank (idempotent)."""
+# -*- coding: utf-8 -*-
+"""Fetch the remaining country-risk indicators from World Bank (idempotent).
+
+Ne remplace que les indicateurs réellement re-téléchargés : si l'API échoue,
+les données existantes sont conservées (aucune perte au refresh mensuel).
+"""
 import json
 import pathlib
 import urllib.request
 
 import pandas as pd
 
-CSV_PATH = pathlib.Path("data/macro_indicators.csv")
+CSV_PATH = pathlib.Path(__file__).resolve().parent.parent / "data" / "macro_indicators.csv"
 
 EXTRAS = {
-    "External debt": ("DT.DOD.DECT.GN.ZS", "External & sovereign", "%", "World Bank (WDI)"),
-    "Debt service": ("DT.TDS.DECT.XP.ZS", "External & sovereign", "%", "World Bank (WDI)"),
+    "External debt": ("DT.DOD.DECT.GN.ZS", "External & sovereign", "% GNI", "World Bank (WDI)"),
+    "Debt service": ("DT.TDS.DECT.EX.ZS", "External & sovereign", "% exports", "World Bank (WDI)"),
     "Rule of law": ("RL.EST.INDEX", "Political & institutional", "index", "World Bank (WGI)"),
     "Regulatory quality": ("RQ.EST.INDEX", "Political & institutional", "index", "World Bank (WGI)"),
 }
 
 
 def get_json(url):
-    with urllib.request.urlopen(url, timeout=60) as r:
+    req = urllib.request.Request(url, headers={"User-Agent": "country-risk-desk/1.2"})
+    with urllib.request.urlopen(req, timeout=60) as r:
         return json.loads(r.read().decode("utf-8"))
 
 
@@ -40,15 +46,16 @@ def fetch_series(code):
 def main():
     df_old = pd.read_csv(CSV_PATH, dtype={"region": str})
     region_map = dict(zip(df_old.country, df_old.region))
-    keep = df_old[~df_old.indicator.isin(EXTRAS)]
     new_rows = []
+    fetched_ok = []  # seuls les indicateurs réellement re-téléchargés sont remplacés
     for name, (code, category, unit, source) in EXTRAS.items():
         print(f"Fetching {name} ({code})...")
         try:
             rows = fetch_series(code)
         except Exception as e:
-            print(f"  ! error: {e}")
+            print(f"  ! error: {e} - existing data kept")
             continue
+        fetched_ok.append(name)
         n = 0
         for rec in rows:
             iso3 = (rec.get("countryiso3code") or "").strip()
@@ -64,6 +71,10 @@ def main():
                              "region": region_map.get(iso3, ""), "source": source})
             n += 1
         print(f"  -> {n} rows")
+    if not fetched_ok:
+        print("[ABORT] no indicator fetched - CSV left unchanged")
+        return
+    keep = df_old[~df_old.indicator.isin(fetched_ok)]
     df_new = pd.DataFrame(new_rows)
     df = pd.concat([keep, df_new], ignore_index=True) if len(df_new) else keep
     df.to_csv(CSV_PATH, index=False)

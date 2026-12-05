@@ -4,14 +4,14 @@
 
 Outil d'analyse macro-financière du risque pays, fondé sur des données officielles et des règles documentées. Il intègre également une analyse de scénarios qui évalue, pour chaque indicateur, l'effet d'un changement de valeur sur les signaux de risque et d'opportunité.
 
-Interface bilingue 🇫🇷/🇬🇧 · 217 économies · 17 indicateurs · notations souveraines S&P, Moody's et Fitch · sources officielles.
+Interface bilingue 🇫🇷/🇬🇧 · 217 économies · 16 indicateurs · notations souveraines S&P, Moody's et Fitch · sources officielles.
 
 ![aperçu](assets/aperçu.jpeg)
 
 <p align="left">
   <img src="https://img.shields.io/badge/Power%20BI-Jumeau%20reporting-F2C811?style=flat&logo=powerbi&logoColor=white" alt="Power BI" />
 <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/Streamlit-1.45%2B-FF4B4B?style=flat&logo=streamlit&logoColor=white" alt="Streamlit" />
+  <img src="https://img.shields.io/badge/Streamlit-1.46%2B-FF4B4B?style=flat&logo=streamlit&logoColor=white" alt="Streamlit" />
   <img src="https://img.shields.io/badge/pandas-2.x-150458?style=flat&logo=pandas&logoColor=white" alt="pandas" />
   <img src="https://img.shields.io/badge/Plotly-5.x-636AFD?style=flat&logo=plotly&logoColor=white" alt="Plotly" />
   <img src="https://img.shields.io/badge/openpyxl-Excel-107C41?style=flat&logo=microsoftexcel&logoColor=white" alt="openpyxl" />
@@ -42,7 +42,7 @@ Interface bilingue 🇫🇷/🇬🇧 · 217 économies · 17 indicateurs · nota
 
 ## Objet de l'application
 
-Country Risk Desk permet d'établir, pour chacune des 217 économies couvertes, un dossier d'analyse structuré à partir de l'un des 17 indicateurs macroéconomiques et de gouvernance disponibles :
+Country Risk Desk permet d'établir, pour chacune des 217 économies couvertes, un dossier d'analyse structuré à partir de l'un des 16 indicateurs macroéconomiques et de gouvernance disponibles :
 
 | Repère | Section | Contenu |
 | --- | --- | --- |
@@ -101,7 +101,7 @@ streamlit run app.py
 
 ```
 country-risk-desk/
-├── app.py                  # Entrée Streamlit (brief / comparaison / vue globale / suivi seuils)
+├── app.py                  # Entrée Streamlit (brief pays / comparaison / vue globale)
 ├── src/
 │   ├── csv_loader.py       # Chargement CSV + statistiques (variations, médiane, tendance)
 │   ├── ratings.py          # Lecture des notations souveraines (S&P, Moody's, Fitch)
@@ -111,7 +111,7 @@ country-risk-desk/
 │   ├── compare.py          # Courbes et tableaux de comparaison
 │   ├── analytics.py        # Analyse de scénarios + lecture croisée des agences
 │   ├── ui_render.py        # Rendu HTML des briefs
-│   ├── ui_theme.py         # Charte graphique + masthead
+│   ├── ui_theme.py         # Composants d'interface : header, sidebar, footer
 │   ├── plot_theme.py       # Thème Plotly et unités (référence unique)
 │   ├── i18n.py             # Libellés FR/EN, ordre des indicateurs (RISK_ORDER), unités
 │   ├── version.py          # Version sémantique (source de vérité unique)
@@ -138,6 +138,7 @@ python scripts/fetch_worldbank.py
 python scripts/fetch_wgi.py
 python scripts/fetch_imf.py
 python scripts/fetch_risk_extras.py
+- Le `Service de la dette` fait partie du cadre de risque et est ajouté automatiquement par le refresh mensuel quand l'API Banque mondiale le retourne ; il est absent de l'instantané livré.
 ```
 
 - Les notations souveraines sont actualisées par révision des fichiers `data/ratings_sp.csv`, `data/ratings_moodys.csv` et `data/ratings_fitch.csv`, à partir d'un nouvel instantané de la page Wikipédia et des publications des agences.

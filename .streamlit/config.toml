@@ -1,13 +1,17 @@
+# Thème de base Streamlit aligné sur le design system navy/or (assets/theme.css).
 [theme]
-base = "dark"
-primaryColor = "#58a6ff"
-backgroundColor = "#0a0f1c"
-secondaryBackgroundColor = "#0f1626"
-textColor = "#e5eef9"
+base = "light"
+primaryColor = "#2f6bd8"
+backgroundColor = "#eef1f7"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#14213b"
 font = "sans serif"
 
 [server]
 headless = true
+
+[client]
+toolbarMode = "minimal"
 
 [browser]
 gatherUsageStats = false

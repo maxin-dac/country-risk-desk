@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 import os
 import pathlib
 
@@ -27,8 +28,18 @@ def env(key, default=None):
     return value if value else default
 
 
-CSV_PATH = env("CSV_PATH", "data/macro_indicators.csv")
-BRIEFS_PATH = env("BRIEFS_PATH", "data/briefs.json")
+def _resolve(path_str):
+    """Résout un chemin relatif contre la racine du projet, pas le CWD :
+    `streamlit run app.py` peut être lancé depuis n'importe quel répertoire."""
+    p = pathlib.Path(path_str)
+    if p.is_absolute():
+        return p
+    resolved = (_ROOT / p)
+    return resolved if resolved.exists() else p
+
+
+CSV_PATH = _resolve(env("CSV_PATH", "data/macro_indicators.csv"))
+BRIEFS_PATH = _resolve(env("BRIEFS_PATH", "data/briefs.json"))
 
 INDICATOR_HINTS = {
     "Political stability": "political stability violence security risk",

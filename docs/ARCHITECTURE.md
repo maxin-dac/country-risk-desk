@@ -9,10 +9,9 @@ regle ou d'un seuil documente ci-dessous.
 | Source | Contenu | Fraicheur | Script |
 |---|---|---|---|
 | Banque Mondiale (WDI) | 13 series macro/sociales | 2000-2024 | `scripts/fetch_worldbank.py` |
-| Banque Mondiale (WGI) | 4 indicateurs de gouvernance | 1996-2024 | `scripts/fetch_wgi.py` (fichier `data/WGI.xlsx`) |
+| Banque Mondiale (WGI) | 4 indicateurs de gouvernance (dont État de droit et Qualité réglementaire) | 1996-2024 | `scripts/fetch_wgi.py` + `scripts/extract_wgi_governance.py` (fichier `data/WGI.xlsx`) |
 | FMI WEO (Excel officiel) | Solde budgetaire, dette brute generale + projections | 1980-2031 | `scripts/fetch_imf.py` (fichier `data/WEOAll.xlsx`) |
 | Calcul interne | Service de la dette = TDS / exports de biens & services | idem WDI | `scripts/fetch_risk_extras.py` |
-| Web qualitatif | Extraits verifies (Tavily, repli DuckDuckGo) | temps reel | `src/web_search.py` |
 
 Rafraichissement complet: executer les scripts ci-dessus dans l'ordre, puis
 commiter les CSV.
@@ -22,24 +21,19 @@ commiter les CSV.
 La liste blanche `RISK_ORDER` (src/i18n.py) est la source de verite du brief,
 de la comparaison et des exports.
 
-| Pilier (poids) | Indicateurs |
+| Pilier | Indicateurs |
 |---|---|
-| Externe & souverain (30 %) | Reserves, Compte courant, Dette externe, Service de la dette |
-| Macro-economique (30 %) | Croissance PIB, Inflation, Solde budgetaire, Dette brute generale, Chomage |
-| Politique & institutionnel (20 %) | Stabilite politique, Controle de la corruption, Etat de droit, Qualite reglementaire |
-| Social & structurel (20 %) | Gini, Chomage des jeunes, Ratio de dependance, Dependance matieres premieres |
+| Externe & souverain | Reserves, Compte courant, Dette externe, Service de la dette |
+| Macro-economique | Croissance PIB, Inflation, Solde budgetaire, Dette brute generale, Chomage |
+| Politique & institutionnel | Stabilite politique, Controle de la corruption, Etat de droit, Qualite reglementaire |
+| Social & structurel | Gini, Chomage des jeunes, Ratio de dependance, Dependance matieres premieres |
 
-## Scoring agrege (0-100, plus eleve = plus risque)
+## Aucun score agrege
 
-1. Sous-score par indicateur: interpolation lineaire entre ancre "meilleure" et
-   ancre "pire", bornee a [0, 100] (`src/risk_scoring.ANCHORS`).
-   Ex.: Inflation 2 % -> 0 ; 20 % -> 100. Reserves 8 mois -> 0 ; 1,5 mois -> 100.
-2. Score pilier = moyenne des sous-scores disponibles.
-3. Score global = moyenne ponderee (30/30/20/20).
-4. Lecture: < 35 Faible ; 35-54 Modere ; 55-69 Eleve ; >= 70 Critique.
-
-Le score est explicable: chaque pilier se decompose en sous-scores issus de
-donnees observees; aucun apprentissage automatique.
+L'application ne calcule ni note proprietaire ni score composite : elle presente
+des donnees publiees et des signaux derives de seuils documentes (section
+suivante). Les piliers servent uniquement a organiser la lecture des
+indicateurs (ordre d'affichage, exports Power BI), pas a ponderer un score.
 
 ## Regles d'alerte (bandeau + risques du brief)
 
@@ -53,23 +47,26 @@ RULES), ex.: inflation > 10 %, reserves < 3 mois d'imports, dette generale >
   (`trend_5y_norm` dans `src/csv_loader.get_stats`); libelle
   amelioration/deterioration selon la directionnalite de risque
   (`HIGHER_IS_WORSE`).
-- Projections FMI 2027-2031: section 06 du brief + detection de divergence si
+- Projections FMI 2027-2031: section 04 du brief + detection de divergence si
   la tendance 12 mois s'inverse dans la trajectoire projetee.
 
 ## Cartographie du code
 
 | Module | Role |
 |---|---|
+| `src/config.py` | Chemins de donnees (resolus contre la racine du projet) |
 | `src/csv_loader.py` | Chargement CSV + statistiques (derniere valeur, variations, tendance) |
 | `src/alerts.py` | Regles de risque/opportunite + bandeau d'alertes |
-| `src/risk_scoring.py` | Sous-scores, score agrege, Top 10, libelles |
 | `src/projections.py` | Trajectoire FMI, sparkline, divergence |
-| `src/dashboard.py` | Carte choroplethe, distribution, evolution temporelle |
+| `src/ratings.py` | Notations souveraines S&P / Moody's / Fitch (CSV par agence) |
+| `src/dashboard.py` | Carte choroplethe, distribution, synthese |
 | `src/compare.py` | Mode comparaison (series, tableau, positionnement) |
-| `src/web_search.py` | Recherche qualitative multi-fournisseurs + extraits propres |
+| `src/analytics.py` | Analyse de scenarios + lecture croisee des agences |
 | `src/plot_theme.py` | Theme des visuels + unites (source de verite) |
-| `src/watchlist.py` | Liste de suivi persistante (JSON) |
-| `src/i18n.py` | FR/EN, RISK_ORDER, piliers |
+| `src/i18n.py` | FR/EN, RISK_ORDER, piliers, unites |
+| `src/ui_render.py` | Rendu HTML du brief |
+| `src/ui_theme.py` | Design system (assets/theme.css) + masthead |
+| `src/pdf_export.py` | Export PDF bilingue du brief |
 
 ## Documentation
 

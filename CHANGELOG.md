@@ -1,3 +1,172 @@
+## [2.2.0] - Finition visuelle : graphiques, notations et densité d'information
+
+### Changed
+
+* **Graphiques Plotly repensés** : barre d'outils (modebar) masquée sur tous les
+  graphiques, courbes épaissies et lissées (spline) avec aire en dégradé sous la
+  série unique du brief, marqueurs cerclés de blanc, survol unifié stylé (carte
+  blanche, lignes de repère), histogramme des notations coloré par zone de grade
+  (investissement / spéculatif / défaut) et carte choroplèthe redessinée (dégradé
+  de risque dédié, frontières blanches, légende élargie).
+* **Tuiles de notation enrichies** : chaque tuile affiche désormais une barre de
+  position sur l'échelle AAA→D (dégradé vert-ambre-rouge avec marqueur) et une
+  pastille de classification de marché (Investissement / Spéculatif / Défaut),
+  la perspective et la classification étant regroupées sur une même ligne.
+* **Barre d'outils de navigation unifiée** : les sélecteurs de section et de
+  langue partagent une carte blanche commune (conteneur `st.container` à clé
+  `navtoolbar`) ; le sélecteur d'agence du tableau de bord bénéficie du même
+  traitement (`agencybar`). Segments en piste grise avec pilule active en
+  dégradé navy.
+* **Bande KPI du tableau de bord** : les cinq métriques de synthèse remplacent
+  les `st.metric` empilés par une colonne de tuiles à liseré sémantique
+  (bleu/vert/ambre/rouge/gris), les métriques secondaires (défaut, non notés)
+  étant volontairement compactées.
+* **Bandeau de signaux de la comparaison** : le décompte par pays s'affiche en
+  pastilles codées par sévérité (0 = vert, 1-2 = ambre, 3+ = rouge) dans une
+  carte à liseré d'alerte.
+* **Carte « Constat chiffré » recomposée** : chiffre clé en dégradé navy-bleu
+  et indicateurs de contexte en pilules, sur deux colonnes.
+* **Pilules de couverture avec icônes** (globes, graphique, bouclier) et badge
+  d'en-tête horodaté (« Consulté le » / « Version ») pour lever l'ambiguïté
+  entre date de consultation et dates des sources.
+* **Sidebar enrichie** : en-têtes de section à liseré doré, version en pastille
+  et légende de l'échelle de notation (barre dégradée AAA→D) en pied de panneau.
+* **Sparkline des projections FMI** : aire en dégradé, points cerclés et
+  dernier point mis en évidence.
+* **Palette des séries réordonnée** (or et teal en tête) et courbes de
+  comparaison épaissies (2,8 px).
+* **Captures d'écran régénérées** (`assets/overview.jpeg`, `assets/aperçu.jpeg`).
+
+### Fixed
+
+* **Robustesse de l'export PDF** : l'import de `xhtml2pdf` est désormais
+  défensif — une dépendance manquante désactive l'export PDF au lieu de faire
+  planter toute l'application.
+* **Bouton de réouverture de la sidebar** : le sélecteur couvre également le
+  nouveau sélecteur de test Streamlit (`stExpandSidebarButton`) en plus de
+  l'ancien (`stSidebarCollapsedControl`), cycle repli/dépli vérifié.
+* **Césure de la ligne source des notations** : espaces insécables autour de
+  la date d'instantané.
+
+## [2.1.0] - Design system institutionnel & police système
+
+### Changed
+
+* **Direction visuelle enrichie** : le thème éditorial papier, jugé trop minimaliste,
+  laisse place à un design system institutionnel navy/or : sidebar en dégradé navy,
+  bannière d'en-tête dégradée avec badge globe doré et halo lumineux, couverture en
+  pilules, cartes à liserés colorés par type (données, risques, opportunités,
+  projections, notations), tuiles de notation à liseré or avec pilules de perspective,
+  boutons d'export primaires en dégradé bleu, footer en bandeau navy avec liens sociaux
+  en pilules. Le contenu, la structure et le positionnement des menus restent inchangés.
+* **Police système par défaut sur l'ensemble du site** : suppression de l'import Google
+  Fonts (Inter, Source Serif 4, IBM Plex Mono) ; tous les textes — interface, titres,
+  étiquettes, graphiques Plotly et PDF — utilisent la pile de polices par défaut du
+  navigateur. Zéro requête vers un tiers, rendu typographique natif.
+* **Palette graphique alignée** (`plot_theme`) : encre/grille froides, bleu
+  institutionnel dominant, série catégorielle de 12 couleurs réordonnée, sparkline des
+  projections FMI et histogramme des notations raccordés au design system ; la barre
+  d'outils Plotly (modebar) est intégrée dans une pilule blanche discrète.
+* **Captures d'écran régénérées** (`assets/overview.jpeg`, `assets/aperçu.jpeg`).
+
+### Fixed
+
+* **libellés sombres sur fonds bleus** : le paragraphe interne des boutons Streamlit
+  (segments actifs, boutons de téléchargement, en-têtes d'expander) écrasait la couleur
+  héritée — `color: inherit` rétablit le blanc sur les fonds primaires.
+* **contraste du contrôle de repli de la sidebar** : le bouton de repli est stylé en
+  verre clair sur le fond navy et reste systématiquement visible ; le bouton de
+  réouverture (`stExpandSidebarButton`) n'est jamais masqué (cycle repli/dépli
+  vérifié).
+* **lisibilité de la ligne source des notations** (gris trop clair assombri).
+
+## [2.0.0] - Refonte complète de l'interface
+
+### Changed
+
+* **Direction visuelle** : abandon du thème sombre « terminal » au profit d'un thème clair
+  éditorial (papier, serif de titre, filets doubles) — style rapport d'agence / presse
+  financière, lisible par un public non spécialiste.
+* **Navigation principale déplacée dans la zone de contenu** : sélecteur de section
+  (Brief pays / Comparer / Tableau de bord) et bascule de langue FR/EN en tête de page.
+  Plus aucune fonctionnalité ne dépend de la sidebar : la replier ne retire aucun
+  contrôle, ce qui élimine définitivement le risque de « sidebar perdue ».
+* **Contrôles contextuels inline** : pays/indicateur dans le brief, sélection multiple
+  dans la comparaison, agence dans la vue globale — chaque réglage vit à côté du
+  contenu qu'il pilote.
+* **Sidebar simplifiée** : bloc « À propos », sources de données, version. Aucun style
+  CSS n'agit sur les contrôles natifs de repli (stToolbar / stExpandSidebarButton) :
+  le repli/dépli est celui de Streamlit, sans contournement.
+* **Code** : `ui_render` expose `brief_sections()` (fin du découpage par recherche de
+  chaîne), `ui_theme` expose `load_css() / app_header() / sidebar_about() / app_footer()`,
+  `plot_theme` devient la référence unique des couleurs (palette éditoriale, thème clair).
+* **Sélecteur pays** : pays couverts par la table bilingue en tête de liste, défaut
+  Maroc (MAR) au lieu du premier code ISO alphabétique ; indicateur par défaut :
+  croissance du PIB.
+* **Pied de page** : avertissement d'usage, sources, réseaux, copyright.
+
+## [1.3.0] - Refonte de l'interface & correctif sidebar
+
+### Bug Fixes
+
+* **sidebar piégée (critique)** : le thème masquait entièrement `<header>` Streamlit — or le bouton qui
+  ré-ouvre la sidebar réduite (`stExpandSidebarButton`) vit dans ce header. Une fois la sidebar masquée,
+  il devenait impossible de la rouvrir. Le header n'est plus masqué : seuls le menu, le footer, la toolbar
+  et l'indicateur de statut le sont, et le bouton de ré-ouverture est forcé visible et stylé.
+* **doublon d'unité dans les titres de graphiques** : « Réserves (mois d'importations) (mois
+  d'importations) » — `apply_theme` n'ajoute plus l'unité si le libellé la contient déjà.
+* **libellés de l'échelle de la carte rognés** : marge droite suffisante pour la barre de couleur.
+* **valeur de sélecteur tronquée sans ellipse** : `text-overflow: ellipsis` sur les selects.
+* **libellé « Mode » dupliqué** dans la sidebar (en-tête + label du widget).
+
+### UI/UX — refonte totale
+
+* **Design system réécrit** (`assets/theme.css`, réorganisation en 10 sections, suppression des ~15
+  couches de patches dupliqués et du CSS mort `.alerts-red-flag` / `.chart-solid-flag`) : palette affine,
+  fond allégé (suppression du bruit + grille), hiérarchie typographique resserrée.
+* **Thème de base Streamlit sombre** (`.streamlit/config.toml`) : les composants internes (menus déroulants,
+  sliders, boutons radio) héritent enfin d'un fond sombre cohérent avec le CSS custom.
+* **Sidebar repensée** : bloc marque (globe + COUNTRY RISK DESK + version) en tête, navigation verticale
+  par icônes (▤ brief pays · ⇄ comparer · ▦ tableau de bord) avec état sélectionné, contrôles contextuels
+  par mode, pied social GitHub/LinkedIn.
+* **Masthead compact** : titre raisonnable (1,55 rem au lieu de 3,2–4,2 rem), chips méta à droite,
+  couverture en gras, ticker des pays plus lisible — la zone utile gagne ~40 % de hauteur.
+* **Navigation** : radios horizontaux en pastilles segmentées (agences de notation), métriques en cartes,
+  graphiques et tableaux en cartes unifiées, focus states et transitions affinés.
+* **Responsive** : masthead, tuiles de notation et marges adaptés aux écrans étroits.
+
+## [1.2.1] - Révision de code (revue externe)
+
+### Bug Fixes
+
+* **crash** : l'analyse de scénarios plantait (exception StreamlitAPIException) pour les séries constantes
+  (ex. Bélize + Gini, Érythrée + Réserves) — le slider exige min < max, un message informative s'affiche désormais.
+* **PDF export** : sections risques/opportunités vides et incertitudes rendues en repr dict ; le brief PDF est
+  réécrit (constat, risques, opportunités, incertitudes, projections FMI, sources réelles, date de génération).
+* **légendes des graphiques de comparaison** : `apply_theme` écrasait `showlegend=True` — les 12 pays
+  n'étaient plus identifiables par la couleur.
+* **histogramme des notations** : barres désalignées des repères (bins flottants) — un bar = un cran,
+  bins alignés sur les entiers ; libellés d'échelle par agence (Aaa/Aa3/… pour Moody's).
+* **secrets.toml** : TOML invalide (valeurs non quotées) → « Failed to load secrets » à chaque démarrage.
+* **chemins de données** : résolus contre la racine du projet, plus contre le répertoire de lancement.
+* **fetch_risk_extras.py** : si l'API World Bank échouait, les indicateurs existants étaient supprimés du CSV.
+* **CI** : `pytest -q || true` masquait les échecs de tests ; suppression du script mort `generate_library.py`
+  (importait `src.graph` inexistant).
+* **données** : agrégats régionaux (EAP, ECA, LAC…) filtrés (217 pays, aligné sur countries.csv) ;
+  `Rule of law` et `Regulatory quality` régénérés depuis WGI.xlsx (16 indicateurs du cadre présents).
+
+### UI/UX / i18n
+
+* Accents français restaurés dans toute l'interface (tableau de bord, scénarios, projections, règles d'alertes,
+  libellés d'indicateurs « Ratio de dépendance », « Dépendance aux matières premières »…).
+* Métriques du dashboard traduites (« Qualité d'investissement », « Catégorie spéculative »).
+* Unités traduites dans le brief (« 5,82 mois » au lieu de « 5.82 months »), dates de notation en français
+  (« 24 mars 2025 »), pluriel corrigé (« 1 signal »).
+* Masthead : « 8 agencies » corrigé en « S&P / Moody's / Fitch » ; bandeau des pays étendu à la couverture réelle.
+* Ordre des agences homogénéisé (S&P, Moody's, Fitch) ; axes du nuage croissance × inflation libellés ;
+  points marqués sur les courbes ; boutons d'alerte avec 1 décimale ; exports PDF/CSV/Excel sur une seule ligne.
+* `streamlit>=1.46` requis (paramètre `width="stretch"`).
+
 ## [0.8.1](https://github.com/maxin-dac/country-risk-desk/compare/v0.8.0...v0.8.1) (2026-09-25)
 
 

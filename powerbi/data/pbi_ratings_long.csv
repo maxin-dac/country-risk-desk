@@ -178,7 +178,7 @@ HUN,Moody's,Ba1,Negative,2025-12-30,Speculative,Speculatif,#61728f,#e2e8f1
 HUN,Fitch,BBB,Negative,2025-12-05,Investment grade,Investment grade,#536b9d,#e0e8f3
 ISL,S&P,A+,Positive,2026-03-06,Investment grade,Investment grade,#385cbb,#dee9f9
 ISL,Moody's,A1,Stable,2024-09-19,Investment grade,Investment grade,#385cbb,#dee9f9
-ISL,Fitch,WD,Ratings withdrawn,2026-02-06,Speculative,Speculatif,#64748b,#f1f5f9
+ISL,Fitch,WD,Ratings withdrawn,2026-02-06,Speculative,Speculatif,#b91c1c,#fee2e2
 IND,S&P,BBB,Stable,2025-08-14,Investment grade,Investment grade,#536b9d,#e0e8f3
 IND,Moody's,Baa3,Stable,2023-08-18,Investment grade,Investment grade,#5a6f96,#e1e8f2
 IND,Fitch,BBB-,Stable,2025-08-25,Investment grade,Investment grade,#5a6f96,#e1e8f2
@@ -229,7 +229,7 @@ LVA,Moody's,A3,Stable,2022-04-29,Investment grade,Investment grade,#4664ac,#dfe9
 LVA,Fitch,A-,Stable,2025-11-07,Investment grade,Investment grade,#4664ac,#dfe9f6
 LBN,S&P,SD,,2020-03-11,Default / withdrawn,Defaut / retire,#b91c1c,#fee2e2
 LBN,Moody's,C,Stable,2023-12-13,Speculative,Speculatif,#b12427,#fbe3e3
-LBN,Fitch,WD,Ratings withdrawn,2023-07-23,Speculative,Speculatif,#64748b,#f1f5f9
+LBN,Fitch,WD,Ratings withdrawn,2023-07-23,Speculative,Speculatif,#b91c1c,#fee2e2
 LIE,S&P,AAA,Stable,1996-12-02,Investment grade,Investment grade,#1d4ed8,#dbeafe
 LIE,Moody's,,,,Unrated,Non note,#64748b,#f1f5f9
 LIE,Fitch,,,,Unrated,Non note,#64748b,#f1f5f9
@@ -367,7 +367,7 @@ LKA,Moody's,Caa1,Positive,2024-12-23,Speculative,Speculatif,#914651,#f1e5e9
 LKA,Fitch,CCC+,Positive,2024-12-20,Speculative,Speculatif,#914651,#f1e5e9
 SUR,S&P,CCC+,Stable,2023-12-06,Speculative,Speculatif,#914651,#f1e5e9
 SUR,Moody's,Caa3,Stable,2023-02-17,Speculative,Speculatif,#a1353c,#f6e4e6
-SUR,Fitch,WD,Ratings withdrawn,2022-01-25,Speculative,Speculatif,#64748b,#f1f5f9
+SUR,Fitch,WD,Ratings withdrawn,2022-01-25,Speculative,Speculatif,#b91c1c,#fee2e2
 SWE,S&P,AAA,Stable,2004-02-16,Investment grade,Investment grade,#1d4ed8,#dbeafe
 SWE,Moody's,Aaa,Stable,2022-03-25,Investment grade,Investment grade,#1d4ed8,#dbeafe
 SWE,Fitch,AAA,Stable,2004-03-08,Investment grade,Investment grade,#1d4ed8,#dbeafe
@@ -424,7 +424,7 @@ ZMB,Moody's,Caa3,Stable,2022-10-21,Speculative,Speculatif,#a1353c,#f6e4e6
 ZMB,Fitch,B-,Stable,2025-11-28,Speculative,Speculatif,#884e5b,#eee5ea
 BLR,S&P,,,,Unrated,Non note,#64748b,#f1f5f9
 BLR,Moody's,C,Stable,2023-06-02,Speculative,Speculatif,#b12427,#fbe3e3
-BLR,Fitch,WD,Ratings withdrawn,2023-10-06,Speculative,Speculatif,#64748b,#f1f5f9
+BLR,Fitch,WD,Ratings withdrawn,2023-10-06,Speculative,Speculatif,#b91c1c,#fee2e2
 KHM,S&P,,,,Unrated,Non note,#64748b,#f1f5f9
 KHM,Moody's,B2,Negative,2022-11-15,Speculative,Speculatif,#805766,#ebe6eb
 KHM,Fitch,,,,Unrated,Non note,#64748b,#f1f5f9
@@ -457,7 +457,7 @@ NAM,Moody's,B1,Stable,2022-04-05,Speculative,Speculatif,#785f71,#e9e7ed
 NAM,Fitch,BB-,Stable,2025-11-21,Speculative,Speculatif,#70677b,#e6e7ee
 RUS,S&P,,,,Unrated,Non note,#64748b,#f1f5f9
 RUS,Moody's,Ca,Ratings withdrawn,2022-03-06,Speculative,Speculatif,#a92d31,#f9e3e5
-RUS,Fitch,WD,Ratings withdrawn,2022-03-25,Speculative,Speculatif,#64748b,#f1f5f9
+RUS,Fitch,WD,Ratings withdrawn,2022-03-25,Speculative,Speculatif,#b91c1c,#fee2e2
 VCT,S&P,,,,Unrated,Non note,#64748b,#f1f5f9
 VCT,Moody's,B3,Stable,2022-03-01,Speculative,Speculatif,#884e5b,#eee5ea
 VCT,Fitch,,,,Unrated,Non note,#64748b,#f1f5f9

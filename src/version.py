@@ -7,7 +7,7 @@ import pathlib
 import re
 import subprocess
 
-__version__ = "1.2.0"
+__version__ = "2.2.0"
 
 
 def get_project_version() -> str:

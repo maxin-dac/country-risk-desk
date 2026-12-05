@@ -58,7 +58,7 @@ GIN,B+,Stable,2025-09-18,Speculatif,#785f71,#e9e7ed,,,,Non note,#64748b,#f1f5f9,
 HND,BB-,Negative,2017-07-19,Speculatif,#70677b,#e6e7ee,B1,Stable,2023-10-03,Speculatif,#785f71,#e9e7ed,,,,Non note,#64748b,#f1f5f9,1.0,,,0
 HKG,AA+,Stable,2017-09-22,Investment grade,#2452d1,#dceafd,Aa3,Negative,2023-12-06,Investment grade,#3159c2,#dde9fa,AA-,Stable,2025-05-23,Investment grade,#3159c2,#dde9fa,2.0,Gap >= 2 notches,Ecart >= 2 crans,1
 HUN,BBB-,Negative,2025-04-11,Investment grade,#5a6f96,#e1e8f2,Ba1,Negative,2025-12-30,Speculatif,#61728f,#e2e8f1,BBB,Negative,2025-12-05,Investment grade,#536b9d,#e0e8f3,2.0,Investment vs speculative,Investment vs speculatif,1
-ISL,A+,Positive,2026-03-06,Investment grade,#385cbb,#dee9f9,A1,Stable,2024-09-19,Investment grade,#385cbb,#dee9f9,WD,Ratings withdrawn,2026-02-06,Speculatif,#64748b,#f1f5f9,0.0,,,0
+ISL,A+,Positive,2026-03-06,Investment grade,#385cbb,#dee9f9,A1,Stable,2024-09-19,Investment grade,#385cbb,#dee9f9,WD,Ratings withdrawn,2026-02-06,Speculatif,#b91c1c,#fee2e2,0.0,,,0
 IND,BBB,Stable,2025-08-14,Investment grade,#536b9d,#e0e8f3,Baa3,Stable,2023-08-18,Investment grade,#5a6f96,#e1e8f2,BBB-,Stable,2025-08-25,Investment grade,#5a6f96,#e1e8f2,1.0,,,0
 IDN,BBB,Stable,2019-05-31,Investment grade,#536b9d,#e0e8f3,Baa2,Negative,2026-02-05,Investment grade,#536b9d,#e0e8f3,BBB,Negative,2026-03-04,Investment grade,#536b9d,#e0e8f3,0.0,,,0
 IRQ,B-,Stable,2015-09-03,Speculatif,#884e5b,#eee5ea,Caa1,Stable,2023-11-24,Speculatif,#914651,#f1e5e9,B-,Stable,2025-11-24,Speculatif,#884e5b,#eee5ea,1.0,,,0
@@ -75,7 +75,7 @@ KWT,AA-,Stable,2025-11-21,Investment grade,#3159c2,#dde9fa,A1,Stable,2022-05-26,
 KGZ,B+,Stable,2025-03-28,Speculatif,#785f71,#e9e7ed,B3,Negative,2022-10-17,Speculatif,#884e5b,#eee5ea,B,Stable,2025-04-24,Speculatif,#805766,#ebe6eb,2.0,Gap >= 2 notches,Ecart >= 2 crans,1
 LAO,CCC+,Positive,2025-10-23,Speculatif,#914651,#f1e5e9,,,,Non note,#64748b,#f1f5f9,CCC+,,2025-10-21,Speculatif,#914651,#f1e5e9,0.0,,,0
 LVA,A,Stable,2024-05-31,Investment grade,#3f60b3,#dee9f7,A3,Stable,2022-04-29,Investment grade,#4664ac,#dfe9f6,A-,Stable,2025-11-07,Investment grade,#4664ac,#dfe9f6,1.0,,,0
-LBN,SD,,2020-03-11,Defaut / retire,#b91c1c,#fee2e2,C,Stable,2023-12-13,Speculatif,#b12427,#fbe3e3,WD,Ratings withdrawn,2023-07-23,Speculatif,#64748b,#f1f5f9,,,,0
+LBN,SD,,2020-03-11,Defaut / retire,#b91c1c,#fee2e2,C,Stable,2023-12-13,Speculatif,#b12427,#fbe3e3,WD,Ratings withdrawn,2023-07-23,Speculatif,#b91c1c,#fee2e2,,,,0
 LIE,AAA,Stable,1996-12-02,Investment grade,#1d4ed8,#dbeafe,,,,Non note,#64748b,#f1f5f9,,,,Non note,#64748b,#f1f5f9,,,,0
 LTU,A,Stable,2024-05-31,Investment grade,#3f60b3,#dee9f7,A2,Stable,2022-04-29,Investment grade,#3f60b3,#dee9f7,A,Stable,2025-10-24,Investment grade,#3f60b3,#dee9f7,0.0,,,0
 LUX,AAA,Stable,1994-04-28,Investment grade,#1d4ed8,#dbeafe,Aaa,Stable,2023-03-17,Investment grade,#1d4ed8,#dbeafe,AAA,Stable,2025-10-31,Investment grade,#1d4ed8,#dbeafe,0.0,,,0
@@ -121,7 +121,7 @@ ZAF,BB,Positive,2025-11-14,Speculatif,#687086,#e3e8ef,Ba2,Stable,2022-04-01,Spec
 KOR,AA,Stable,2016-08-08,Investment grade,#2b55c9,#dceafb,Aa2,Stable,2022-04-21,Investment grade,#2b55c9,#dceafb,AA-,Stable,2012-09-06,Investment grade,#3159c2,#dde9fa,1.0,,,0
 ESP,A+,Stable,2025-09-12,Investment grade,#385cbb,#dee9f9,A3,Positive,2025-09-27,Investment grade,#4664ac,#dfe9f6,A,Stable,2025-09-26,Investment grade,#3f60b3,#dee9f7,2.0,Gap >= 2 notches,Ecart >= 2 crans,1
 LKA,CCC+,Stable,2025-09-19,Speculatif,#914651,#f1e5e9,Caa1,Positive,2024-12-23,Speculatif,#914651,#f1e5e9,CCC+,Positive,2024-12-20,Speculatif,#914651,#f1e5e9,0.0,,,0
-SUR,CCC+,Stable,2023-12-06,Speculatif,#914651,#f1e5e9,Caa3,Stable,2023-02-17,Speculatif,#a1353c,#f6e4e6,WD,Ratings withdrawn,2022-01-25,Speculatif,#64748b,#f1f5f9,2.0,Gap >= 2 notches,Ecart >= 2 crans,1
+SUR,CCC+,Stable,2023-12-06,Speculatif,#914651,#f1e5e9,Caa3,Stable,2023-02-17,Speculatif,#a1353c,#f6e4e6,WD,Ratings withdrawn,2022-01-25,Speculatif,#b91c1c,#fee2e2,2.0,Gap >= 2 notches,Ecart >= 2 crans,1
 SWE,AAA,Stable,2004-02-16,Investment grade,#1d4ed8,#dbeafe,Aaa,Stable,2022-03-25,Investment grade,#1d4ed8,#dbeafe,AAA,Stable,2004-03-08,Investment grade,#1d4ed8,#dbeafe,0.0,,,0
 CHE,AAA,Stable,1988-10-01,Investment grade,#1d4ed8,#dbeafe,Aaa,Stable,2023-02-17,Investment grade,#1d4ed8,#dbeafe,AAA,Stable,1994-08-10,Investment grade,#1d4ed8,#dbeafe,0.0,,,0
 TWN,AA+,Stable,2022-04-29,Investment grade,#2452d1,#dceafd,Aa3,Stable,2022-09-22,Investment grade,#3159c2,#dde9fa,AA,Stable,2021-09-10,Investment grade,#2b55c9,#dceafb,2.0,Gap >= 2 notches,Ecart >= 2 crans,1
@@ -140,7 +140,7 @@ URY,BBB+,Stable,2023-04-26,Investment grade,#4c67a5,#e0e9f5,Baa1,Stable,2024-03-
 UZB,BB,Stable,2025-11-21,Speculatif,#687086,#e3e8ef,Ba3,Stable,2023-01-20,Speculatif,#70677b,#e6e7ee,BB,Stable,2025-06-26,Speculatif,#687086,#e3e8ef,1.0,,,0
 VNM,BB+,Stable,2022-05-26,Speculatif,#61728f,#e2e8f1,Ba2,Stable,2022-09-06,Speculatif,#687086,#e3e8ef,BB+,Stable,2023-12-08,Speculatif,#61728f,#e2e8f1,1.0,,,0
 ZMB,CCC+,Stable,2025-11-21,Speculatif,#914651,#f1e5e9,Caa3,Stable,2022-10-21,Speculatif,#a1353c,#f6e4e6,B-,Stable,2025-11-28,Speculatif,#884e5b,#eee5ea,3.0,Gap >= 2 notches,Ecart >= 2 crans,1
-BLR,,,,Non note,#64748b,#f1f5f9,C,Stable,2023-06-02,Speculatif,#b12427,#fbe3e3,WD,Ratings withdrawn,2023-10-06,Speculatif,#64748b,#f1f5f9,,,,0
+BLR,,,,Non note,#64748b,#f1f5f9,C,Stable,2023-06-02,Speculatif,#b12427,#fbe3e3,WD,Ratings withdrawn,2023-10-06,Speculatif,#b91c1c,#fee2e2,,,,0
 KHM,,,,Non note,#64748b,#f1f5f9,B2,Negative,2022-11-15,Speculatif,#805766,#ebe6eb,,,,Non note,#64748b,#f1f5f9,,,,0
 CYM,,,,Non note,#64748b,#f1f5f9,Aa3,Stable,2023-06-08,Investment grade,#3159c2,#dde9fa,,,,Non note,#64748b,#f1f5f9,,,,0
 CUB,,,,Non note,#64748b,#f1f5f9,Ca,Ratings withdrawn,2021-11-18,Speculatif,#a92d31,#f9e3e5,,,,Non note,#64748b,#f1f5f9,,,,0
@@ -151,7 +151,7 @@ MAC,,,,Non note,#64748b,#f1f5f9,Aa3,Negative,2022-12-06,Investment grade,#3159c2
 MDV,,,,Non note,#64748b,#f1f5f9,Caa2,Stable,2024-09-11,Speculatif,#993e46,#f3e4e7,CC,,2025-06-12,Speculatif,#a92d31,#f9e3e5,2.0,Gap >= 2 notches,Ecart >= 2 crans,1
 MLI,,,,Non note,#64748b,#f1f5f9,Caa2,Stable,2022-09-09,Speculatif,#993e46,#f3e4e7,,,,Non note,#64748b,#f1f5f9,,,,0
 NAM,,,,Non note,#64748b,#f1f5f9,B1,Stable,2022-04-05,Speculatif,#785f71,#e9e7ed,BB-,Stable,2025-11-21,Speculatif,#70677b,#e6e7ee,1.0,,,0
-RUS,,,,Non note,#64748b,#f1f5f9,Ca,Ratings withdrawn,2022-03-06,Speculatif,#a92d31,#f9e3e5,WD,Ratings withdrawn,2022-03-25,Speculatif,#64748b,#f1f5f9,,,,0
+RUS,,,,Non note,#64748b,#f1f5f9,Ca,Ratings withdrawn,2022-03-06,Speculatif,#a92d31,#f9e3e5,WD,Ratings withdrawn,2022-03-25,Speculatif,#b91c1c,#fee2e2,,,,0
 VCT,,,,Non note,#64748b,#f1f5f9,B3,Stable,2022-03-01,Speculatif,#884e5b,#eee5ea,,,,Non note,#64748b,#f1f5f9,,,,0
 TUN,,,,Non note,#64748b,#f1f5f9,Caa1,Stable,2025-02-28,Speculatif,#914651,#f1e5e9,B-,Stable,2025-09-12,Speculatif,#884e5b,#eee5ea,1.0,,,0
 VEN,,,,Non note,#64748b,#f1f5f9,C,Ratings withdrawn,2018-03-09,Speculatif,#b12427,#fbe3e3,,,,Non note,#64748b,#f1f5f9,,,,0

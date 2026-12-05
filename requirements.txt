@@ -1,4 +1,4 @@
-streamlit>=1.36
+streamlit>=1.46
 pandas>=2.2
 xhtml2pdf>=0.2.16
 requests>=2.32

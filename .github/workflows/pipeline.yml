@@ -33,9 +33,9 @@ jobs:
           pip install pytest
 
       - name: pytest
-        run: pytest -q || true
+        run: pytest -q
 
-      - name: Build docs (verification)
+      - name: Build docs (verification, non bloquant)
         run: python scripts/build_docs.py || true
 
 
@@ -89,7 +89,7 @@ jobs:
         continue-on-error: false
 
       - name: Tests de non-regression apres refresh
-        run: pytest -q || true
+        run: pytest -q
 
       - name: Regenerer la reference API
         run: python scripts/build_docs.py || true

@@ -1,17 +1,20 @@
-"""Dashboard global : notations souveraines (donnees factuelles des agences)."""
+# -*- coding: utf-8 -*-
+"""Vue globale : notations souveraines (données factuelles des agences)."""
 import plotly.graph_objects as go
-from . import ratings as rat
 
-_NOTCH_ORD = {
-    "AAA": 0, "AA+": 1, "AA": 2, "AA-": 3, "A+": 4, "A": 5, "A-": 6,
-    "BBB+": 7, "BBB": 8, "BBB-": 9, "BB+": 10, "BB": 11, "BB-": 12,
-    "B+": 13, "B": 14, "B-": 15, "CCC+": 16, "CCC": 17, "CCC-": 18,
-    "CC": 19, "C": 20, "D": 21, "SD": 21, "RD": 21, "WD": 21,
-    "Aaa": 0, "Aa1": 1, "Aa2": 2, "Aa3": 3, "A1": 4, "A2": 5, "A3": 6,
-    "Baa1": 7, "Baa2": 8, "Baa3": 9, "Ba1": 10, "Ba2": 11, "Ba3": 12,
-    "B1": 13, "B2": 14, "B3": 15, "Caa1": 16, "Caa2": 17, "Caa3": 18,
-    "Ca": 19,
+from . import ratings as rat
+from .plot_theme import MUTED
+from .ratings import NOTCH_ORD as _NOTCH_ORD
+
+_NOTCH_ORD = _NOTCH_ORD
+
+# Repères de l'échelle par agence (crans majeurs affichés sur les axes)
+_TICKS = {
+    "sp": ["AAA", "AA-", "A-", "BBB-", "BB-", "B-", "CCC-", "D"],
+    "mo": ["Aaa", "Aa3", "A3", "Baa3", "Ba3", "B3", "Caa3", "C"],
+    "fi": ["AAA", "AA-", "A-", "BBB-", "BB-", "B-", "CCC-", "D"],
 }
+_TICK_VALS = [0, 3, 6, 9, 12, 15, 18, 21]
 
 
 def _rating_ord(v):
@@ -20,6 +23,10 @@ def _rating_ord(v):
 
 def _key(layer):
     return {"S&P": "sp", "Moody's": "mo", "Fitch": "fi"}.get(layer, "sp")
+
+
+def _ticks(layer):
+    return _TICKS.get(_key(layer), _TICKS["sp"])
 
 
 def world_map_ratings(layer, lang):
@@ -41,13 +48,27 @@ def world_map_ratings(layer, lang):
                    + (f" \u00b7 {dat}" if dat else ""))
     fig = go.Figure(go.Choropleth(
         locations=iso, z=z, text=txt, locationmode="ISO-3",
-        colorscale="RdYlGn_r", zmin=0, zmax=21,
+        colorscale=[[0, "#12805c"], [.22, "#4fa384"], [.42, "#9fc08e"],
+                    [.58, "#ecc95f"], [.74, "#e0952e"], [.88, "#d06553"],
+                    [1, "#a1322b"]],
+        zmin=0, zmax=21,
+        marker_line_color="#ffffff", marker_line_width=0.55,
         hovertemplate="%{text}<extra></extra>"))
     fig.update_traces(colorbar=dict(
-        tickvals=[0, 3, 6, 9, 12, 15, 18, 21],
-        ticktext=["AAA", "AA-", "A-", "BBB-", "BB-", "B-", "CCC-", "D"]))
-    fig.update_layout(margin=dict(l=0, r=0, t=0, b=0), height=520,
-                      geo=dict(bgcolor="rgba(0,0,0,0)", showframe=False))
+        x=0.985, xanchor="right", y=0.5, len=0.76,
+        tickvals=_TICK_VALS,
+        ticktext=_ticks(layer),
+        tickfont=dict(size=11, color=MUTED),
+        outlinewidth=0,
+        title=dict(text=(f"Cran ({layer})" if lang == "fr" else f"Notch ({layer})"),
+                   font=dict(size=11, color=MUTED)),
+        thickness=15))
+    fig.update_layout(margin=dict(l=0, r=88, t=0, b=0), height=520,
+                      geo=dict(bgcolor="rgba(0,0,0,0)", showframe=False,
+                               showland=True, landcolor="#e6ebf4",
+                               showcoastlines=True, coastlinecolor="#cdd7e5",
+                               coastlinewidth=0.5,
+                               projection=dict(type="natural earth")))
     return fig
 
 
@@ -57,23 +78,31 @@ def rating_distribution(layer, lang):
     ords = [_rating_ord((r.get(k + "_r") or "").strip()) for r in rows.values()
             if (r.get(k + "_r") or "").strip()]
     ords = [o for o in ords if o is not None]
+    colors = ["#17936a" if o <= 9 else "#b97d10" if o <= 20 else "#d64550"
+              for o in ords]
     fig = go.Figure(go.Histogram(
-        x=ords, nbinsx=22,
-        marker_color="rgba(76,201,240,0.75)",
-        marker_line_color="rgba(76,201,240,1)",
-        marker_line_width=1, opacity=0.85))
+        x=ords,
+        xbins=dict(start=-0.5, end=21.5, size=1),
+        marker_color=colors,
+        marker_line_color="rgba(255,255,255,.65)",
+        marker_line_width=1.2,
+        hovertemplate="%{x}<br>%{y} " +
+                      ("pays<extra></extra>" if lang == "fr" else "countries<extra></extra>")))
     fig.update_layout(
-        xaxis=dict(tickvals=[0, 3, 6, 9, 12, 15, 18, 21],
-                   ticktext=["AAA", "AA-", "A-", "BBB-", "BB-", "B-", "CCC-", "D"],
-                   tickfont=dict(size=11, color="#9fb3c8"),
-                   showgrid=False),
-        yaxis=dict(tickfont=dict(size=10, color="#9fb3c8")),
+        xaxis=dict(tickvals=_TICK_VALS,
+                   ticktext=_ticks(layer),
+                   tickfont=dict(size=10, color=MUTED),
+                   showgrid=False, dtick=1),
+        yaxis=dict(tickfont=dict(size=10, color=MUTED)),
         title=dict(text=(f"Rating distribution ({layer})" if lang == "en"
                          else f"Distribution des notations ({layer})"),
-                   font=dict(size=14, color="#9fb3c8")),
-        margin=dict(l=40, r=20, t=50, b=70), height=460,
+                   font=dict(size=12.5, color=MUTED)),
+        margin=dict(l=40, r=20, t=48, b=60), height=430,
         plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)")
+    fig.update_xaxes(showgrid=True, gridcolor="#e3e8f1", linecolor="#e3e8f1")
+    fig.update_yaxes(showgrid=True, gridcolor="#e3e8f1", linecolor="#e3e8f1")
     return fig
+
 
 def grade_summary(df, layer):
     rows = rat.load()

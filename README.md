@@ -4,14 +4,14 @@
 
 Macro-financial country risk analysis tool, based on official data and documented rules. It also includes a scenario analysis that assesses, for each indicator, how a change in value would affect the risk and opportunity signals.
 
-Bilingual interface 🇫🇷/🇬🇧 · 217 economies · 17 indicators · sovereign ratings from S&P, Moody's, and Fitch · official sources.
+Bilingual interface 🇫🇷/🇬🇧 · 217 economies · 16 indicators · sovereign ratings from S&P, Moody's, and Fitch · official sources.
 
 ![overview](assets/overview.jpeg)
 
 <p align="left">
   <img src="https://img.shields.io/badge/Power%20BI-Twin%20reporting-F2C811?style=flat&logo=powerbi&logoColor=white" alt="Power BI" />
 <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/Streamlit-1.45%2B-FF4B4B?style=flat&logo=streamlit&logoColor=white" alt="Streamlit" />
+  <img src="https://img.shields.io/badge/Streamlit-1.46%2B-FF4B4B?style=flat&logo=streamlit&logoColor=white" alt="Streamlit" />
   <img src="https://img.shields.io/badge/pandas-2.x-150458?style=flat&logo=pandas&logoColor=white" alt="pandas" />
   <img src="https://img.shields.io/badge/Plotly-5.x-636AFD?style=flat&logo=plotly&logoColor=white" alt="Plotly" />
   <img src="https://img.shields.io/badge/openpyxl-Excel-107C41?style=flat&logo=microsoftexcel&logoColor=white" alt="openpyxl" />
@@ -42,7 +42,7 @@ Bilingual interface 🇫🇷/🇬🇧 · 217 economies · 17 indicators · sover
 
 ## Purpose of the application
 
-Country Risk Desk provides a structured analysis brief for each of the 217 covered economies, based on any of the 17 available macroeconomic and governance indicators:
+Country Risk Desk provides a structured analysis brief for each of the 217 covered economies, based on any of the 16 available macroeconomic and governance indicators:
 
 | Ref | Section | Content |
 | --- | --- | --- |
@@ -101,7 +101,7 @@ streamlit run app.py
 
 ```
 country-risk-desk/
-├── app.py                  # Streamlit entry (brief / comparison / global view / threshold monitor)
+├── app.py                  # Streamlit entry point (country brief / compare / global view)
 ├── src/
 │   ├── csv_loader.py       # CSV loading + statistics (changes, median, trend)
 │   ├── ratings.py          # Sovereign ratings reader (S&P, Moody's, Fitch)
@@ -111,7 +111,7 @@ country-risk-desk/
 │   ├── compare.py          # Comparison charts and tables
 │   ├── analytics.py        # Scenario analysis + cross-agency reading
 │   ├── ui_render.py        # HTML rendering of briefs
-│   ├── ui_theme.py         # Design system + masthead
+│   ├── ui_theme.py         # Interface components: header, sidebar, footer
 │   ├── plot_theme.py       # Plotly theme and units (single reference)
 │   ├── i18n.py             # FR/EN labels, indicator order (RISK_ORDER), units
 │   ├── version.py          # Semantic version (single source of truth)
@@ -138,6 +138,7 @@ python scripts/fetch_worldbank.py
 python scripts/fetch_wgi.py
 python scripts/fetch_imf.py
 python scripts/fetch_risk_extras.py
+- `Debt service` is part of the risk framework and is added automatically by the monthly refresh when the World Bank API returns it; it is absent from the shipped snapshot.
 ```
 
 - Sovereign ratings are updated by reviewing the `data/ratings_sp.csv`, `data/ratings_moodys.csv`, and `data/ratings_fitch.csv` files, using a new snapshot of the Wikipedia page and agency publications.

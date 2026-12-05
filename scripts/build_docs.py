@@ -7,9 +7,10 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
 MODULES = [
-    "src.csv_loader", "src.alerts", "src.risk_scoring", "src.projections",
-    "src.dashboard", "src.watchlist", "src.plot_theme", "src.compare",
-    "src.web_search", "src.i18n", "src.ui_render",
+    "src.config", "src.csv_loader", "src.alerts", "src.projections",
+    "src.dashboard", "src.compare", "src.analytics", "src.ratings",
+    "src.plot_theme", "src.i18n", "src.ui_render", "src.ui_theme",
+    "src.pdf_export", "src.version",
 ]
 
 out = ["# API interne - Country Risk Desk", "",

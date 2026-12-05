@@ -64,7 +64,7 @@ RISK_RULES = [
          fr=lambda v: f"Déficit budgétaire de {abs(v):.1f}% du PIB : assainissement soutenu nécessaire."),
     dict(id="debt_service_high", indicator="Debt service", cond=lambda v: v > 25,
          en=lambda v: f"Debt service at {v:.1f}% of exports: heavy repayment burden.",
-         fr=lambda v: f"Service de la dette a {v:.1f}% des exports : charge de remboursement elevee."),
+         fr=lambda v: f"Service de la dette à {v:.1f}% des exports : charge de remboursement élevée."),
 ]
 
 
@@ -117,7 +117,7 @@ OPP_RULES = [
          fr=lambda v: f"Excédent budgétaire de {v:.1f}% du PIB : marge de manœuvre confortable."),
     dict(id="debt_service_low", indicator="Debt service", cond=lambda v: v < 10,
          en=lambda v: f"Low debt service at {v:.1f}% of exports: manageable external burden.",
-         fr=lambda v: f"Service de la dette faible a {v:.1f}% des exports : charge externe maitrisee."),
+         fr=lambda v: f"Service de la dette faible à {v:.1f}% des exports : charge externe maîtrisée."),
 ]
 
 
@@ -137,10 +137,10 @@ def generate_outlook(stats):
                          "rule_id": rule["id"], "value": v})
     if stats.get("change_12m_pct") is None and stats.get("change_3m_pct") is None:
         uncs.append({"text_en": "Limited historical data to assess the trend.",
-                     "text_fr": "Donnees historiques limitees pour evaluer la tendance."})
+                     "text_fr": "Données historiques limitées pour évaluer la tendance."})
     if stats.get("regional_median") is None:
         uncs.append({"text_en": "Regional comparison unavailable for this indicator.",
-                     "text_fr": "Comparaison regionale indisponible pour cet indicateur."})
+                     "text_fr": "Comparaison régionale indisponible pour cet indicateur."})
     return {"risks": risks, "opportunities": opps, "uncertainties": uncs}
 
 

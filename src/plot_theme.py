@@ -1,9 +1,21 @@
-"""Theme centralise pour tous les graphiques Plotly.
+# -*- coding: utf-8 -*-
+"""Thème centralisé des graphiques Plotly (fond clair, unités dans le titre)."""
 
-- Fond transparent, sans contour
-- Unites affichees dans le titre du visuel (pas de titres d'axes)
-"""
+INK = "#14213b"
+MUTED = "#64748f"
+FAINT = "#94a0b5"
+GRID = "#e3e8f1"
+NAVY = "#17365c"
+REFLINE = "rgba(100, 116, 143, .45)"
+REFALERT = "rgba(198, 60, 60, .55)"
+FONT = ("system-ui, -apple-system, 'Segoe UI', Roboto, "
+        "'Helvetica Neue', Arial, sans-serif")
 
+PALETTE = [
+    "#2f6bd8", "#d4a72c", "#0f9bb0", "#7a5fd0", "#17936a",
+    "#d0659a", "#6f8f28", "#9a5f3e", "#4a6fa5", "#e0952e",
+    "#d64550", "#2aa198",
+]
 
 UNITS = {
     "Reserves": ("months of imports", "mois d'importations"),
@@ -17,10 +29,10 @@ UNITS = {
     "Gov debt": ("% GDP", "% PIB"),
     "Unemployment": ("%", "%"),
     "Youth unemployment": ("%", "%"),
-    "Political stability": ("index -2.5 to 2.5", "indice -2,5 a 2,5"),
-    "Control of corruption": ("index -2.5 to 2.5", "indice -2,5 a 2,5"),
-    "Rule of law": ("index -2.5 to 2.5", "indice -2,5 a 2,5"),
-    "Regulatory quality": ("index -2.5 to 2.5", "indice -2,5 a 2,5"),
+    "Political stability": ("index -2.5 to 2.5", "indice -2,5 à 2,5"),
+    "Control of corruption": ("index -2.5 to 2.5", "indice -2,5 à 2,5"),
+    "Rule of law": ("index -2.5 to 2.5", "indice -2,5 à 2,5"),
+    "Regulatory quality": ("index -2.5 to 2.5", "indice -2,5 à 2,5"),
     "Gini": ("index 0-100", "indice 0-100"),
     "Dependency ratio": ("%", "%"),
     "Commodity dependence": ("% exports", "% exports"),
@@ -35,25 +47,31 @@ def unit_suffix(indicator, lang="en"):
     return "(" + u[1 if lang == "fr" else 0] + ")"
 
 
-def apply_theme(fig, title="", unit=None, y_indicator=None):
-    """Theme transparent + unite dans le titre."""
+def apply_theme(fig, title="", unit=None, y_indicator=None, showlegend=False):
     if unit is None and y_indicator:
         unit = unit_suffix(y_indicator)
     if unit:
         if not title:
             title = unit
-        elif not title.endswith(unit):
+        elif unit not in title:
             title = f"{title} {unit}"
     fig.update_layout(
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(color="#e5eef9", size=11),
-        title=dict(text=title, font=dict(size=13, color="#8fa3b8"), x=0.02),
-        margin=dict(l=50, r=20, t=40, b=40),
-        showlegend=False,
+        font=dict(color=INK, size=11.5, family=FONT),
+        title=dict(text=title, font=dict(size=12.5, color=MUTED), x=0.02),
+        margin=dict(l=50, r=30, t=42, b=42),
+        showlegend=showlegend,
+        hovermode="x unified",
+        spikedistance=-1,
+        hoverlabel=dict(bgcolor="#ffffff", bordercolor="#d8e0ec",
+                        font=dict(color=INK, family=FONT, size=11.5),
+                        align="left"),
     )
-    fig.update_xaxes(showgrid=True, gridcolor="rgba(148,163,184,.10)",
-                     zeroline=False, tickfont=dict(color="#8fa3b8", size=10))
-    fig.update_yaxes(showgrid=True, gridcolor="rgba(148,163,184,.10)",
-                     zeroline=False, tickfont=dict(color="#8fa3b8", size=10))
+    fig.update_xaxes(showgrid=True, gridcolor=GRID, zeroline=False,
+                     linecolor=GRID, tickfont=dict(color=MUTED, size=10),
+                     spikethickness=1, spikecolor="#b7c6dd",
+                     spikemode="across", showspikes=True)
+    fig.update_yaxes(showgrid=True, gridcolor=GRID, zeroline=False,
+                     linecolor=GRID, tickfont=dict(color=MUTED, size=10))
     return fig
