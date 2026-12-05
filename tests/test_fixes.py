@@ -27,14 +27,20 @@ def _report(df, country="FRA", indicator="Inflation", lang="fr"):
     }
 
 
+def _extract_pdf_text(pdf_bytes: bytes) -> str:
+    """Extrait le texte d'un PDF via pypdf (dépendance directe de xhtml2pdf)."""
+    from pypdf import PdfReader
+
+    reader = PdfReader(io.BytesIO(pdf_bytes))
+    return "\n".join(page.extract_text() or "" for page in reader.pages).casefold()
+
+
 def test_pdf_contains_sections_and_no_dict_repr():
     df = load_csv("data/macro_indicators.csv")
     r = _report(df, country="FRA", indicator="Inflation", lang="fr")
     pdf = generate_pdf_bytes(r, "fr")
     assert pdf[:4] == b"%PDF"
-    # extraire le texte via pdfminer (dépendance de xhtml2pdf)
-    from pdfminer.high_level import extract_text
-    text = extract_text(io.BytesIO(pdf)).casefold()
+    text = _extract_pdf_text(pdf)
     assert "country risk desk" in text
     assert "france (fra)" in text                   # nom de pays, pas juste le code
     assert "généré le 2026-12-03" in text           # date remplie
@@ -49,8 +55,7 @@ def test_pdf_country_with_projection():
     df = load_csv("data/macro_indicators.csv")
     r = _report(df, country="FRA", indicator="Gen gov debt", lang="fr")
     pdf = generate_pdf_bytes(r, "fr")
-    from pdfminer.high_level import extract_text
-    text = extract_text(io.BytesIO(pdf)).casefold()
+    text = _extract_pdf_text(pdf)
     assert "projections fmi" in text
     assert "trajectoire fmi" in text
 
