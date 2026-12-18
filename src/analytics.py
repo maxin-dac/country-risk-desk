@@ -1,13 +1,10 @@
 # -*- coding: utf-8 -*-
 """Analyses avancées, déterministes et factuelles :
-1. Analyse de scénarios : what-if sur les règles de seuils (brief pays).
-2. Lecture croisée : divergences S&P / Moody's / Fitch (vue globale).
+Analyse de scénarios : what-if sur les règles de seuils (brief pays).
 Aucun score agrégé : uniquement des règles documentées et des données publiées.
 """
 import pandas as pd
 import streamlit as st
-
-from .i18n import cname
 
 
 def render_scenario(df, country, indicator, stats, lang):
@@ -103,52 +100,3 @@ _ORD = {
 }
 
 
-def render_divergences(lang):
-    from . import ratings as rat
-    rows = rat.load()
-    out = []
-
-    def _cell(rt, rd):
-        rt = (rt or "").strip()
-        rd = (rd or "").strip()
-        if not rt:
-            return "-"
-        if rd:
-            d = pd.to_datetime(rd, errors="coerce")
-            rd = d.strftime("%Y-%m-%d") if pd.notna(d) else rd
-        return f"{rt} \u00b7 {rd}"
-    for iso, r in rows.items():
-        sp = (r.get("sp_r") or "").strip()
-        mo = (r.get("mo_r") or "").strip()
-        fi = (r.get("fi_r") or "").strip()
-        ords = {k: _ORD.get(v) for k, v in (("S&P", sp), ("Moody's", mo), ("Fitch", fi)) if v and _ORD.get(v) is not None and _ORD.get(v) < 21}
-        if len(ords) < 2:
-            continue
-        kinds = []
-        ig = {k: (v <= 9) for k, v in ords.items()}
-        if len(set(ig.values())) > 1:
-            kinds.append("Investment vs spéculatif" if lang == "fr"
-                         else "Investment vs speculative")
-        elif (max(ords.values()) - min(ords.values())) >= 2:
-            kinds.append("Écart >= 2 crans" if lang == "fr" else "Gap >= 2 notches")
-        outs = {o for o in (r.get("sp_o"), r.get("mo_o"), r.get("fi_o")) if o}
-        if "Positive" in outs and "Negative" in outs:
-            kinds.append("Perspectives opposées" if lang == "fr"
-                         else "Opposite outlooks")
-        if kinds:
-            out.append({
-                ("Pays" if lang == "fr" else "Country"): cname(iso, lang),
-                "S&P": _cell(sp, r.get("sp_d")), "Moody's": _cell(mo, r.get("mo_d")), "Fitch": _cell(fi, r.get("fi_d")),
-                ("Divergence" if lang == "fr" else "Divergence"): " + ".join(kinds),
-            })
-    if not out:
-        st.caption("Aucune divergence majeure détectée." if lang == "fr"
-                   else "No major divergence detected.")
-        return
-    st.caption(
-        "Pays sur lesquels les agences publient des lectures structurellement différentes "
-        "(classification, écart de crans ou perspectives). Aucune agrégation : simple comparaison."
-        if lang == "fr" else
-        "Countries on which agencies publish structurally different readings "
-        "(classification, notch gap or outlooks). No aggregation: plain comparison.")
-    st.dataframe(pd.DataFrame(out), hide_index=True, width="stretch")

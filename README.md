@@ -109,7 +109,7 @@ country-risk-desk/
 │   ├── projections.py      # IMF path + comparison with trend
 │   ├── dashboard.py        # Ratings map, distribution, summary
 │   ├── compare.py          # Comparison charts and tables
-│   ├── analytics.py        # Scenario analysis + cross-agency reading
+│   ├── analytics.py        # Scenario analysis (what-if on thresholds)
 │   ├── ui_render.py        # HTML rendering of briefs
 │   ├── ui_theme.py         # Interface components: header, sidebar, footer
 │   ├── plot_theme.py       # Plotly theme and units (single reference)
@@ -157,17 +157,6 @@ python scripts/fetch_risk_extras.py
 ![Overview](assets/vue_globale.png)
 
 Alongside the Streamlit app (interactive), a Power BI twin restitutes the same risk framework in reporting mode: `powerbi/` folder.
-
-| Tables `powerbi/data/pbi_*.csv` | Grain |
-|---|---|
-| pbi_countries / pbi_indicators | dimensions: FR/EN names, regions, units, pillars |
-| pbi_latest | 1 row / country × indicator: value + date, changes, median, position, trend |
-| pbi_signals / pbi_counts | triggered signals (1 row = 1 signal) and counts per country |
-| pbi_position | growth × inflation pre-pivoted (scatter plot) |
-| pbi_ratings_long / pbi_ratings_wide | ratings by agency, categories, divergences |
-| pbi_history / pbi_projections | historical series and IMF projections 2027-2031 |
-
-Report pages: Country brief (cards, historical curve, projections), Comparison (curves, growth × inflation scatter, signal bars), Global view (choropleth, distribution, threshold monitoring).
 
 ## Author
 

@@ -113,13 +113,8 @@ _Pas de docstring._
 ## `src.analytics`
 
 Analyses avancées, déterministes et factuelles :
-1. Analyse de scénarios : what-if sur les règles de seuils (brief pays).
-2. Lecture croisée : divergences S&P / Moody's / Fitch (vue globale).
+Analyse de scénarios : what-if sur les règles de seuils (brief pays).
 Aucun score agrégé : uniquement des règles documentées et des données publiées.
-
-### `render_divergences(lang)`
-
-_Pas de docstring._
 
 ### `render_scenario(df, country, indicator, stats, lang)`
 
@@ -207,6 +202,10 @@ _Pas de docstring._
 _Pas de docstring._
 
 ### `fmt_stats(s, lang)`
+
+_Pas de docstring._
+
+### `kpi_band_html(g, lang)`
 
 _Pas de docstring._
 

@@ -1,0 +1,80 @@
+{
+  "name": "Country Risk Desk (navy or)",
+  "dataColors": [
+    "#2f6bd8",
+    "#d4a72c",
+    "#17936a",
+    "#b97d10",
+    "#d64550",
+    "#5b6b85",
+    "#17365c",
+    "#9fc08e"
+  ],
+  "background": "#ffffff",
+  "foreground": "#14213b",
+  "tableAccent": "#2f6bd8",
+  "textClasses": {
+    "callout": {
+      "fontFamily": "Segoe UI",
+      "fontSize": 20,
+      "color": "#12294a",
+      "bold": true
+    },
+    "title": {
+      "fontFamily": "Segoe UI",
+      "fontSize": 12,
+      "color": "#12294a",
+      "bold": true
+    },
+    "header": {
+      "fontFamily": "Segoe UI",
+      "fontSize": 11,
+      "color": "#14213b",
+      "bold": true
+    },
+    "label": {
+      "fontFamily": "Segoe UI",
+      "fontSize": 10,
+      "color": "#5b6b85"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "fill": {
+              "solid": {
+                "color": "#ffffff"
+              }
+            }
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#e2e8f2"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#eef1f7"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

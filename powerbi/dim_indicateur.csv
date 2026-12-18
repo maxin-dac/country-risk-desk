@@ -1,0 +1,17 @@
+indicateur,libelle_fr,libelle_en,pilier_fr,pilier_en,unite,hausse_defavorable,ordre
+Reserves,Réserves (mois d'importations),Reserves (months of imports),Externe & souverain,External & sovereign,months,FALSE,1
+Current account,Compte courant (% PIB),Current account (% GDP),Externe & souverain,External & sovereign,% GDP,FALSE,2
+External debt,Dette externe (% RNB),External debt (% GNI),Externe & souverain,External & sovereign,%,TRUE,3
+GDP growth,Croissance du PIB (%),GDP growth (%),Macro-économique,Macroeconomic,%,FALSE,4
+Inflation,Inflation (%),Inflation (%),Macro-économique,Macroeconomic,%,TRUE,5
+Fiscal balance,Solde budgétaire (% PIB),Fiscal balance (% GDP),Macro-économique,Macroeconomic,% GDP,FALSE,6
+Gen gov debt,Dette du gouvernement général (% PIB),General government debt (% GDP),Macro-économique,Macroeconomic,% GDP,TRUE,7
+Unemployment,Chômage (%),Unemployment (%),Macro-économique,Macroeconomic,%,TRUE,8
+Political stability,Stabilité politique,Political stability,Politique & institutionnel,Political & institutional,index,FALSE,9
+Control of corruption,Maîtrise de la corruption,Control of corruption,Politique & institutionnel,Political & institutional,index,FALSE,10
+Rule of law,État de droit (indice),Rule of law (index),Politique & institutionnel,Political & institutional,index,FALSE,11
+Regulatory quality,Qualité réglementaire (indice),Regulatory quality (index),Politique & institutionnel,Political & institutional,index,FALSE,12
+Gini,Indice de Gini,Gini index,Social & structurel,Social & structural,index,TRUE,13
+Youth unemployment,Chômage des jeunes (%),Youth unemployment (%),Social & structurel,Social & structural,%,TRUE,14
+Dependency ratio,Ratio de dépendance,Dependency ratio,Social & structurel,Social & structural,%,TRUE,15
+Commodity dependence,Dépendance aux matières premières,Commodity dependence,Social & structurel,Social & structural,%,TRUE,16

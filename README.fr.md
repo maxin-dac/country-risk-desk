@@ -57,7 +57,7 @@ Country Risk Desk permet d'établir, pour chacune des 217 économies couvertes, 
 
 - **Brief pays** - le dossier structuré décrit ci-dessus ; exportable aux formats PDF (français ou anglais), CSV et Excel.
 - **Comparaison** - jusqu'à 12 pays simultanément : courbes par indicateur avec unités, tableau des dernières valeurs publiées, positionnement croissance × inflation.
-- **Vue globale** - carte des notations souveraines par agence, distribution des notations, synthèse des pays couverts (pays notés, catégorie investment grade, catégorie spéculative, défaut ou notation retirée, pays non notés) et suivi des seuils ; chaque entrée renvoie vers le brief du pays concerné. Lecture croisée des agences incluse : divergences de classification, écarts ≥ 2 crans, perspectives opposées, avec dates de décision.
+- **Vue globale** - carte des notations souveraines par agence, distribution des notations, synthèse des pays couverts (pays notés, catégorie investment grade, catégorie spéculative, défaut ou notation retirée, pays non notés) et suivi des seuils ; chaque entrée renvoie vers le brief du pays concerné.
 
 ## Provenance des données
 
@@ -109,7 +109,7 @@ country-risk-desk/
 │   ├── projections.py      # Trajectoire FMI + comparaison à la tendance
 │   ├── dashboard.py        # Carte des notations, distribution, synthèse
 │   ├── compare.py          # Courbes et tableaux de comparaison
-│   ├── analytics.py        # Analyse de scénarios + lecture croisée des agences
+│   ├── analytics.py        # Analyse de scénarios (what-if sur les seuils)
 │   ├── ui_render.py        # Rendu HTML des briefs
 │   ├── ui_theme.py         # Composants d'interface : header, sidebar, footer
 │   ├── plot_theme.py       # Thème Plotly et unités (référence unique)
@@ -157,17 +157,6 @@ python scripts/fetch_risk_extras.py
 ![Aperçu](assets/vue_globale.png)
 
 En complément de l'application Streamlit (interactive), un jumeau Power BI restitue le même cadre de risque en mode reporting : dossier `powerbi/`.
-
-| Tables `powerbi/data/pbi_*.csv` | Grain |
-|---|---|
-| pbi_countries / pbi_indicators | dimensions : noms FR/EN, régions, unités, piliers |
-| pbi_latest | 1 ligne / pays × indicateur : valeur + date, variations, médiane, position, tendance |
-| pbi_signals / pbi_counts | signaux déclenchés (1 ligne = 1 signal) et décomptes par pays |
-| pbi_position | croissance × inflation pré-pivoté (nuage de points) |
-| pbi_ratings_long / pbi_ratings_wide | notations par agence, catégories, divergences |
-| pbi_history / pbi_projections | séries historiques et projections FMI 2027-2031 |
-
-Pages du rapport : Brief pays (cartes, courbe historique, projections), Comparaison (courbes, nuage croissance × inflation, barres de signaux), Vue globale (choroplèthe, distribution, Suivi des seuils).
 
 ## Auteur
 

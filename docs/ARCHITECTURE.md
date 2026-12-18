@@ -61,7 +61,7 @@ RULES), ex.: inflation > 10 %, reserves < 3 mois d'imports, dette generale >
 | `src/ratings.py` | Notations souveraines S&P / Moody's / Fitch (CSV par agence) |
 | `src/dashboard.py` | Carte choroplethe, distribution, synthese |
 | `src/compare.py` | Mode comparaison (series, tableau, positionnement) |
-| `src/analytics.py` | Analyse de scenarios + lecture croisee des agences |
+| `src/analytics.py` | Analyse de scenarios (what-if sur les seuils) |
 | `src/plot_theme.py` | Theme des visuels + unites (source de verite) |
 | `src/i18n.py` | FR/EN, RISK_ORDER, piliers, unites |
 | `src/ui_render.py` | Rendu HTML du brief |

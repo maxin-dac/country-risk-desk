@@ -87,8 +87,6 @@ STR = {
     "agency": ("Rating agency", "Agence de notation"),
     "map_title": ("World map of sovereign ratings", "Carte mondiale des notations souveraines"),
     "summary": ("Summary", "Synthèse"),
-    "divergences_title": ("Cross-agency reading - S&P / Moody's / Fitch divergences",
-                          "Lecture croisée des agences - divergences S&P / Moody's / Fitch"),
     "params": ("Parameters", "Paramètres"),
     "country": ("Country", "Pays"),
     "indicator": ("Indicator", "Indicateur"),

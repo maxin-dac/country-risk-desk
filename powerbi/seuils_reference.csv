@@ -1,0 +1,33 @@
+id_regle,indicateur,cote,operateur,seuil,regle,libelle_fr,libelle_en
+inflation_high,Inflation,risque,>,10,Inflation (%) > 10,Inflation supérieure à 10 %,Inflation above 10 %
+recession,GDP growth,risque,<,0,Croissance du PIB (%) < 0,Croissance du PIB négative,Negative GDP growth
+reserves_low,Reserves,risque,<,3,Réserves (mois d'importations) < 3,Réserves sous 3 mois d'importations,Reserves below 3 months of imports
+debt_high,Gen gov debt,risque,>,90,Dette du gouvernement général (% PIB) > 90,Dette publique au-dessus de 90 % du PIB,Government debt above 90 % of GDP
+ca_deficit,Current account,risque,<,-5,Compte courant (% PIB) < -5,Déficit courant au-delà de -5 % du PIB,Current account deficit beyond -5 % of GDP
+unemp_high,Unemployment,risque,>,15,Chômage (%) > 15,Chômage supérieur à 15 %,Unemployment above 15 %
+youth_unemp_high,Youth unemployment,risque,>,25,Chômage des jeunes (%) > 25,Chômage des jeunes supérieur à 25 %,Youth unemployment above 25 %
+political_instability,Political stability,risque,<,-1,Stabilité politique < -1,"Stabilité politique inférieure à -1,0",Political stability below -1.0
+corruption_high,Control of corruption,risque,<,-0.5,Maîtrise de la corruption < -0.5,"Maîtrise de la corruption inférieure à -0,5",Control of corruption below -0.5
+gov_effectiveness_low,Government effectiveness,risque,<,-0.5,Government effectiveness < -0.5,"Efficacité du gouvernement inférieure à -0,5",Government effectiveness below -0.5
+rule_of_law_low,Rule of law,risque,<,-0.5,État de droit (indice) < -0.5,"État de droit inférieur à -0,5",Rule of law below -0.5
+regulatory_quality_low,Regulatory quality,risque,<,-0.5,Qualité réglementaire (indice) < -0.5,"Qualité réglementaire inférieure à -0,5",Regulatory quality below -0.5
+gini_high,Gini,risque,>,45,Indice de Gini > 45,Indice de Gini supérieur à 45 (inégalités élevées),Gini index above 45 (high inequality)
+external_debt_high,External debt,risque,>,60,Dette externe (% RNB) > 60,Dette externe supérieure à 60 % du RNB,External debt above 60% of GNI
+fiscal_deficit,Fiscal balance,risque,<,-5,Solde budgétaire (% PIB) < -5,Déficit budgétaire au-delà de -5 % du PIB,Fiscal deficit beyond -5 % of GDP
+debt_service_high,Debt service,risque,>,25,Service de la dette (% des exports) > 25,Service de la dette au-dessus de 25 % des exports,Debt service above 25 % of exports
+inflation_low,Inflation,opportunite,<,3,Inflation (%) < 3,Inflation contenue sous 3 %,Inflation contained below 3 %
+growth_strong,GDP growth,opportunite,>,5,Croissance du PIB (%) > 5,Croissance du PIB soutenue au-dessus de 5 %,Strong GDP growth above 5 %
+reserves_high,Reserves,opportunite,>,6,Réserves (mois d'importations) > 6,Réserves confortables au-dessus de 6 mois d'importations,Comfortable reserves above 6 months of imports
+debt_low,Gen gov debt,opportunite,<,40,Dette du gouvernement général (% PIB) < 40,Dette publique sous 40 % du PIB,Government debt below 40 % of GDP
+ca_surplus,Current account,opportunite,>,3,Compte courant (% PIB) > 3,Excédent courant au-dessus de 3 % du PIB,Current account surplus above 3 % of GDP
+unemp_low,Unemployment,opportunite,<,5,Chômage (%) < 5,Chômage faible sous 5 %,Low unemployment below 5 %
+youth_unemp_low,Youth unemployment,opportunite,<,12,Chômage des jeunes (%) < 12,Chômage des jeunes sous 12 %,Youth unemployment below 12 %
+pol_stability_high,Political stability,opportunite,>,0.5,Stabilité politique > 0.5,"Stabilité politique solide au-dessus de 0,5",Strong political stability above 0.5
+corruption_ctrl_high,Control of corruption,opportunite,>,0.5,Maîtrise de la corruption > 0.5,"Maîtrise de la corruption solide au-dessus de 0,5",Good control of corruption above 0.5
+gov_eff_high,Government effectiveness,opportunite,>,0.5,Government effectiveness > 0.5,"Efficacité du gouvernement solide au-dessus de 0,5",Effective government above 0.5
+rule_of_law_high,Rule of law,opportunite,>,0.5,État de droit (indice) > 0.5,État de droit solide à 0.00 : application du droit fiable.,Strong rule of law at 0.00: solid legal enforcement.
+regulatory_quality_high,Regulatory quality,opportunite,>,0.5,Qualité réglementaire (indice) > 0.5,Qualité réglementaire solide à 0.00 : cadre politique sain.,Strong regulatory quality at 0.00: sound policy framework.
+gini_low,Gini,opportunite,<,35,Indice de Gini < 35,"Inégalités contenues (Gini sous 35, valeur : 0.0)","Low inequality (Gini below 35, value: 0.0)"
+ext_debt_low,External debt,opportunite,<,30,Dette externe (% RNB) < 30,Dette externe sous 30 % du RNB,External debt below 30 % of GNI
+fiscal_surplus,Fiscal balance,opportunite,>,1,Solde budgétaire (% PIB) > 1,Excédent budgétaire de 0.0% du PIB : marge de manœuvre confortable.,Fiscal surplus of 0.0% of GDP: comfortable policy space.
+debt_service_low,Debt service,opportunite,<,10,Service de la dette (% des exports) < 10,Service de la dette faible à 0.0% des exports : charge externe maîtrisée.,Low debt service at 0.0% of exports: manageable external burden.

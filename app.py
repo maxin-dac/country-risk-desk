@@ -197,9 +197,6 @@ def page_dashboard(df, alerts, lang):
                             key=f"al_{a['id']}_{iso}",
                             on_click=jump_to_brief, args=(iso,))
 
-    st.markdown(f"#### {t('divergences_title', lang)}")
-    analytics.render_divergences(lang)
-
 
 def main():
     df = get_df()

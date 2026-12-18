@@ -72,8 +72,8 @@ html, body {
 }
 
 [data-testid="stHeader"] {
-  background: rgba(238, 241, 247, .82);
-  backdrop-filter: blur(10px) saturate(1.25);
+  background: transparent;
+  backdrop-filter: none;
 }
 
 [data-testid="stMainBlockContainer"] {
